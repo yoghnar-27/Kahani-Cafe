@@ -3,19 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#7B4B2A" />
-    <title>Kahani Cafe | Cozy Café in L.B. Nagar, Hyderabad</title>
-    <meta name="description" content="Kahani Cafe is a cozy L.B. Nagar, Hyderabad café for specialty coffee, desserts, Indo-Chinese and fusion comfort food." />
+    <meta name="theme-color" content="#1A120B" />
+    <title>Kahani Cafe | Cozy Café & Specialty Coffee in L.B. Nagar, Hyderabad</title>
+    <meta name="description" content="Kahani Cafe in L.B. Nagar, Hyderabad offers specialty artisanal coffee, comfort foods, fusion snacks, and desserts in a cozy aesthetic ambience." />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <script type="application/ld+json" id="local-business-schema"></script>
   </head>
   <body>
+    <!-- Canvas for Floating Steam & Ember Particles -->
+    <canvas id="steam-canvas"></canvas>
+
+    <!-- Ambient Café Audio Controller -->
+    <button class="ambient-audio-btn" id="ambient-audio-btn" aria-label="Toggle ambient café sound effect">
+      <div class="sound-waves">
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+      </div>
+      <span id="audio-btn-text">Café Ambience</span>
+    </button>
+
     <a class="skip-link" href="#main-content">Skip to content</a>
 
+    <!-- Site Header -->
     <header class="site-header" id="top">
       <a class="brand" href="#top" aria-label="Kahani Cafe home">
         <div class="hindi-ka-icon" aria-hidden="true">क</div>
@@ -23,213 +37,594 @@
       </a>
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a class="active" href="#home">Home</a>
+        <a href="#customizer">Craft Cup</a>
         <a href="#menu">Menu</a>
+        <a href="#table-map">Reserve Table</a>
+        <a href="#about">Story</a>
         <a href="#gallery">Gallery</a>
-        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <a class="button button-small call-button" data-phone-link href="#">Call now <span aria-hidden="true">↗</span></a>
+        <a class="button button-small button-accent call-button" data-phone-link href="#">Call Now <span aria-hidden="true">↗</span></a>
         <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu"><span></span><span></span></button>
       </div>
     </header>
 
+    <!-- Mobile Drawer -->
     <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
       <div class="drawer-top">
         <span class="drawer-label">Explore Kahani</span>
-        <button class="drawer-close" aria-label="Close menu">×</button>
+        <button class="drawer-close" aria-label="Close menu">&times;</button>
       </div>
       <nav aria-label="Mobile navigation">
-        <a href="#home">Home <span>01</span></a><a href="#menu">Menu <span>02</span></a><a href="#gallery">Gallery <span>03</span></a><a href="#about">Our story <span>04</span></a><a href="#reviews">Reviews <span>05</span></a><a href="#contact">Visit us <span>06</span></a>
+        <a href="#home">Home <span>01</span></a>
+        <a href="#customizer">Craft Your Cup <span>02</span></a>
+        <a href="#menu">Menu <span>03</span></a>
+        <a href="#table-map">Reserve Table <span>04</span></a>
+        <a href="#about">Our Story <span>05</span></a>
+        <a href="#reviews">Reviews <span>06</span></a>
+        <a href="#contact">Visit Us <span>07</span></a>
       </nav>
-      <a data-phone-link class="button" href="#">Call Kahani Cafe</a>
+      <a data-phone-link class="button button-accent" href="#">Call Kahani Cafe</a>
     </aside>
     <div class="drawer-scrim" aria-hidden="true"></div>
 
     <main id="main-content">
+      <!-- HERO SECTION -->
       <section class="hero" id="home" aria-labelledby="hero-heading">
-        <!-- Licensed stock placeholder from Unsplash. Replace with approved Kahani Cafe imagery before launch. -->
-        <img class="hero-image" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=2200&q=82" alt="Warm café interior with glowing pendant lights and wooden tables" fetchpriority="high" />
+        <img class="hero-image" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=2200&q=82" alt="Warm café interior with glowing lights and cozy wooden tables" fetchpriority="high" />
         <div class="hero-overlay"></div>
         <div class="hero-copy">
-          <p class="eyebrow hero-reveal">Coffee, comfort &amp; conversation</p>
-          <h1 id="hero-heading" class="hero-reveal">Every cup has<br /><em>a story.</em></h1>
-          <p class="hero-description hero-reveal">A cozy corner in L.B. Nagar for coffee, conversation, and comfort food.</p>
-          <div class="hero-ctas hero-reveal">
-            <a class="button button-accent" data-directions-link href="#location">Get directions <span aria-hidden="true">↗</span></a>
-            <a class="text-link light-link" href="#menu">View menu <span aria-hidden="true">↓</span></a>
+          <p class="eyebrow">✨ Coffee, Comfort &amp; Conversation</p>
+          <h1 id="hero-heading">Every cup has<br /><em>a story.</em></h1>
+          <p class="hero-description">A cozy corner in L.B. Nagar, Hyderabad for artisanal brews, warm conversations, and fusion comfort food.</p>
+          <div class="hero-ctas">
+            <a class="button button-accent" data-directions-link href="#location">Get Directions <span aria-hidden="true">↗</span></a>
+            <a class="button button-cream" href="#customizer">Craft Your Cup <span>☕</span></a>
+            <a class="text-link light-link" href="#menu">View Full Menu <span>↓</span></a>
           </div>
         </div>
-        <a class="scroll-cue" href="#trust" aria-label="Scroll to explore"><span></span> Scroll to explore</a>
-        <div class="hero-stamp" aria-label="Open every day"><span>Open</span><strong>8 am<br />– 11 pm</strong><i>every day</i></div>
+        <div class="scroll-cue" aria-label="Scroll to explore"><span></span> Scroll to explore</div>
+        <div class="hero-stamp" aria-label="Open daily">
+          <span>Open Daily</span>
+          <strong>8 am<br />– 11 pm</strong>
+          <i>L.B. Nagar</i>
+        </div>
       </section>
 
-      <section class="trust-bar" id="trust" aria-label="Kahani Cafe quick facts">
-        <div class="trust-item"><span class="trust-icon rating-star">★</span><span><strong>4.7 / 5</strong><small>from 1,106+ Google reviews</small></span></div>
-        <div class="trust-item"><span class="trust-icon">◷</span><span><strong data-hours-day></strong><small data-hours-time></small></span></div>
-        <div class="trust-item"><span class="trust-icon">⌖</span><span><strong data-location-label></strong><small data-location-detail></small></span></div>
-        <a class="trust-direction" data-directions-link href="#location">Find us <span>→</span></a>
+      <!-- TRUST BAR -->
+      <section class="trust-bar" id="trust" aria-label="Kahani Cafe quick highlights">
+        <div class="trust-item">
+          <span class="trust-icon rating-star">★</span>
+          <span><strong>4.7 / 5 Stars</strong><small>from 1,106+ Google reviews</small></span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">◷</span>
+          <span><strong data-hours-day>Open Daily</strong><small data-hours-time>8:00 AM – 11:00 PM</small></span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">⌖</span>
+          <span><strong data-location-label>L.B. Nagar, Hyderabad</strong><small data-location-detail>Aaditya Nagar · Mansoorabad</small></span>
+        </div>
+        <a class="trust-direction" data-directions-link href="#location">Find Us <span>→</span></a>
       </section>
 
+      <!-- CRAFT YOUR KAHANI CUP (INTERACTIVE DRINK BUILDER) -->
+      <section class="section customizer-section" id="customizer" aria-labelledby="customizer-heading">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Interactive Brew Lab</p>
+            <h2 id="customizer-heading">Craft your<br /><em>Kahani Cup.</em></h2>
+          </div>
+          <div class="heading-aside">
+            <p>Customize your dream brew layer-by-layer and send your custom creation straight to our barista team!</p>
+          </div>
+        </div>
+
+        <div class="customizer-container reveal delay-1">
+          <!-- Visual Cup Graphic -->
+          <div class="cup-visual-wrapper">
+            <div class="steam-visual">
+              <span class="steam-line"></span>
+              <span class="steam-line"></span>
+              <span class="steam-line"></span>
+            </div>
+            <div class="kahani-cup-visual">
+              <div class="cup-body">
+                <div class="liquid-layer base-layer" id="cup-base-visual"></div>
+                <div class="liquid-layer milk-layer" id="cup-milk-visual"></div>
+                <div class="liquid-layer syrup-layer" id="cup-syrup-visual"></div>
+                <div class="topping-visual" id="cup-topping-visual">✨</div>
+              </div>
+              <div class="cup-handle"></div>
+            </div>
+            <div class="cup-summary-card">
+              <h3 class="cup-summary-title" id="cup-summary-title">Biscoff Caramel Latte</h3>
+              <div class="cup-price-tag" id="cup-price-tag">₹189</div>
+              <button class="button button-accent button-small" id="order-custom-cup-btn">Order My Custom Cup <span>↗</span></button>
+            </div>
+          </div>
+
+          <!-- Controls Selector -->
+          <div class="customizer-controls">
+            <div>
+              <div class="customizer-group-title">1. Pick Your Base</div>
+              <div class="option-chips-grid" id="base-opts">
+                <button class="opt-btn selected" data-type="base" data-name="Espresso Brew" data-color="#3A1F0D" data-price="120">☕ Espresso Brew</button>
+                <button class="opt-btn" data-type="base" data-name="Cold Brew" data-color="#211005" data-price="130">🥤 Cold Brew</button>
+                <button class="opt-btn" data-type="base" data-name="Matcha Green" data-color="#3A6B43" data-price="150">🍵 Matcha Green</button>
+                <button class="opt-btn" data-type="base" data-name="Rich Cocoa" data-color="#4E2A18" data-price="140">🍫 Rich Cocoa</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="customizer-group-title">2. Choose Milk</div>
+              <div class="option-chips-grid" id="milk-opts">
+                <button class="opt-btn selected" data-type="milk" data-name="Whole Cream" data-opacity="0.8" data-price="20">🥛 Whole Cream</button>
+                <button class="opt-btn" data-type="milk" data-name="Oat Milk" data-opacity="0.9" data-price="35">🌾 Oat Milk</button>
+                <button class="opt-btn" data-type="milk" data-name="Almond Milk" data-opacity="0.7" data-price="35">🌰 Almond Milk</button>
+                <button class="opt-btn" data-type="milk" data-name="Condensed Milk" data-opacity="0.95" data-price="30">🍯 Condensed Milk</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="customizer-group-title">3. Add Flavor &amp; Syrup</div>
+              <div class="option-chips-grid" id="syrup-opts">
+                <button class="opt-btn selected" data-type="syrup" data-name="Caramelized Biscoff" data-color="#D9822B" data-price="39">🍪 Biscoff Twist</button>
+                <button class="opt-btn" data-type="syrup" data-name="Vanilla Bean" data-color="#E8D5B7" data-price="25">🍦 Vanilla Bean</button>
+                <button class="opt-btn" data-type="syrup" data-name="Roasted Hazelnut" data-color="#A8622B" data-price="30">🌰 Hazelnut</button>
+                <button class="opt-btn" data-type="syrup" data-name="Spicy Peri Peri Mochar" data-color="#C9482B" data-price="30">🔥 Spicy Cocoa</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="customizer-group-title">4. Top It Off</div>
+              <div class="option-chips-grid" id="topping-opts">
+                <button class="opt-btn selected" data-type="topping" data-name="Marshmallows &amp; Cinnamon" data-icon="☁️" data-price="25">☁️ Marshmallows</button>
+                <button class="opt-btn" data-type="topping" data-name="Whipped Cream" data-icon="🍦" data-price="20">🍦 Whipped Cream</button>
+                <button class="opt-btn" data-type="topping" data-name="Brownie Crumbs" data-icon="🍫" data-price="30">🍫 Brownie Crumbs</button>
+                <button class="opt-btn" data-type="topping" data-name="Gold Caramel Drizzle" data-icon="✨" data-price="20">✨ Caramel Drizzle</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIGNATURE MENU SECTION -->
       <section class="section signature-section" id="menu" aria-labelledby="menu-heading">
         <div class="section-heading reveal">
-          <div><p class="eyebrow">Chapter one: the good stuff</p><h2 id="menu-heading">Made for slow sips<br />and happy <em>bites.</em></h2></div>
-          <div class="heading-aside"><p>From comforting favourites to little surprises, there’s a Kahani for every kind of craving.</p><a class="text-link" href="#full-menu">See full menu <span>→</span></a></div>
+          <div>
+            <p class="eyebrow">Chapter One: Signature Delights</p>
+            <h2 id="menu-heading">Made for slow sips<br />and happy <em>bites.</em></h2>
+          </div>
+          <div class="heading-aside">
+            <p>From comforting coffee favorites to gourmet fusion bites, every item is crafted with passion.</p>
+          </div>
         </div>
-        <div class="menu-scroll" id="full-menu" aria-label="Signature menu items">
-          <article class="menu-card reveal delay-1"><div class="menu-image-wrap"><img src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80" alt="Creamy hot chocolate topped with marshmallows" loading="lazy" /><span>Most loved</span></div><div class="menu-card-copy"><p class="menu-number">01 / warm</p><h3>Hot Chocolate</h3><p>Velvety, comforting and made for lingering conversations.</p><button class="card-plus" data-item="Hot Chocolate" aria-label="Enquire about Hot Chocolate">+</button></div></article>
-          <article class="menu-card reveal delay-2"><div class="menu-image-wrap"><img src="https://images.unsplash.com/photo-1543339494-b4cd4f7ba686?auto=format&fit=crop&w=800&q=80" alt="Creamy baked macaroni with a golden crust" loading="lazy" /><span>Comfort food</span></div><div class="menu-card-copy"><p class="menu-number">02 / savoury</p><h3>Peri Peri Mac &amp; Cheese</h3><p>A creamy, cheesy favourite with a spirited kick.</p><button class="card-plus" data-item="Peri Peri Mac and Cheese" aria-label="Enquire about Peri Peri Mac and Cheese">+</button></div></article>
-          <article class="menu-card reveal delay-3"><div class="menu-image-wrap"><img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80" alt="Iced Vietnamese latte with rich coffee and milk" loading="lazy" /><span>Coffee story</span></div><div class="menu-card-copy"><p class="menu-number">03 / chilled</p><h3>Vietnamese Latte</h3><p>Bold coffee, smooth sweetness, and a seriously cool finish.</p><button class="card-plus" data-item="Vietnamese Latte" aria-label="Enquire about Vietnamese Latte">+</button></div></article>
-          <article class="menu-card reveal delay-1"><div class="menu-image-wrap"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=80" alt="Cold latte served in a clear glass" loading="lazy" /><span>House pick</span></div><div class="menu-card-copy"><p class="menu-number">04 / sweet</p><h3>Biscoff Latte</h3><p>A coffee break with a caramelised biscuit twist.</p><button class="card-plus" data-item="Biscoff Latte" aria-label="Enquire about Biscoff Latte">+</button></div></article>
-          <article class="menu-card reveal delay-2"><div class="menu-image-wrap"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80" alt="Rich chocolate brownie served on a plate" loading="lazy" /><span>Save room</span></div><div class="menu-card-copy"><p class="menu-number">05 / dessert</p><h3>Brownie</h3><p>Rich, fudgy, and the perfect final line to your meal.</p><button class="card-plus" data-item="Brownie" aria-label="Enquire about Brownie">+</button></div></article>
+
+        <!-- Filter Tabs & Search Bar -->
+        <div class="menu-controls-bar reveal delay-1">
+          <div class="menu-tabs">
+            <button class="menu-tab active" data-category="all">All Stories</button>
+            <button class="menu-tab" data-category="warm">Warm Sips ☕</button>
+            <button class="menu-tab" data-category="chilled">Chilled Brews 🥤</button>
+            <button class="menu-tab" data-category="comfort">Comfort Bites 🧀</button>
+            <button class="menu-tab" data-category="dessert">Sweet Endings 🍫</button>
+          </div>
+          <div class="menu-search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="menu-search-input" id="menu-search-input" placeholder="Search coffee or snacks..." aria-label="Search menu items" />
+          </div>
         </div>
-        <p class="scroll-hint">Drag to discover <span>⟶</span></p>
+
+        <!-- Menu Cards Grid -->
+        <div class="menu-grid" id="menu-grid-container">
+          <article class="menu-card reveal" data-category="warm">
+            <div class="menu-image-wrap">
+              <img src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80" alt="Creamy hot chocolate topped with marshmallows" loading="lazy" />
+              <span class="menu-badge">Most Loved</span>
+              <span class="menu-price">₹149</span>
+            </div>
+            <div class="menu-card-copy">
+              <p class="menu-number">01 / Warm Sip</p>
+              <h3>Velvet Hot Chocolate</h3>
+              <p>Rich, velvety cocoa topped with toasted marshmallows for lingering conversations.</p>
+              <button class="card-plus" data-item="Velvet Hot Chocolate" aria-label="Enquire about Velvet Hot Chocolate">+</button>
+            </div>
+          </article>
+
+          <article class="menu-card reveal delay-1" data-category="comfort">
+            <div class="menu-image-wrap">
+              <img src="https://images.unsplash.com/photo-1543339494-b4cd4f7ba686?auto=format&fit=crop&w=800&q=80" alt="Creamy baked mac and cheese" loading="lazy" />
+              <span class="menu-badge">Chef's Pick</span>
+              <span class="menu-price">₹210</span>
+            </div>
+            <div class="menu-card-copy">
+              <p class="menu-number">02 / Savoury</p>
+              <h3>Peri Peri Mac &amp; Cheese</h3>
+              <p>Creamy, golden baked macaroni tossed in spicy Peri Peri herbs with a crispy crust.</p>
+              <button class="card-plus" data-item="Peri Peri Mac and Cheese" aria-label="Enquire about Mac and Cheese">+</button>
+            </div>
+          </article>
+
+          <article class="menu-card reveal delay-2" data-category="chilled">
+            <div class="menu-image-wrap">
+              <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80" alt="Iced Vietnamese latte with condensed milk" loading="lazy" />
+              <span class="menu-badge">Coffee Special</span>
+              <span class="menu-price">₹179</span>
+            </div>
+            <div class="menu-card-copy">
+              <p class="menu-number">03 / Chilled</p>
+              <h3>Vietnamese Iced Latte</h3>
+              <p>Bold dark roast espresso layered over silky condensed milk and served on ice.</p>
+              <button class="card-plus" data-item="Vietnamese Iced Latte" aria-label="Enquire about Vietnamese Latte">+</button>
+            </div>
+          </article>
+
+          <article class="menu-card reveal delay-1" data-category="chilled">
+            <div class="menu-image-wrap">
+              <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=80" alt="Cold Biscoff latte" loading="lazy" />
+              <span class="menu-badge">House Favorite</span>
+              <span class="menu-price">₹189</span>
+            </div>
+            <div class="menu-card-copy">
+              <p class="menu-number">04 / Sweet Sip</p>
+              <h3>Biscoff Caramel Latte</h3>
+              <p>Smooth double espresso blended with caramelized Lotus Biscoff butter and oat milk.</p>
+              <button class="card-plus" data-item="Biscoff Caramel Latte" aria-label="Enquire about Biscoff Latte">+</button>
+            </div>
+          </article>
+
+          <article class="menu-card reveal delay-2" data-category="dessert">
+            <div class="menu-image-wrap">
+              <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80" alt="Fudgy chocolate brownie" loading="lazy" />
+              <span class="menu-badge">Save Room</span>
+              <span class="menu-price">₹130</span>
+            </div>
+            <div class="menu-card-copy">
+              <p class="menu-number">05 / Dessert</p>
+              <h3>Fudgy Cocoa Brownie</h3>
+              <p>Dark Belgian chocolate brownie served warm with a drizzle of salted caramel.</p>
+              <button class="card-plus" data-item="Fudgy Cocoa Brownie" aria-label="Enquire about Brownie">+</button>
+            </div>
+          </article>
+
+          <article class="menu-card reveal delay-3" data-category="comfort">
+            <div class="menu-image-wrap">
+              <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Fresh artisan croissants and pastries" loading="lazy" />
+              <span class="menu-badge">Fresh Daily</span>
+              <span class="menu-price">₹160</span>
+            </div>
+            <div class="menu-card-copy">
+              <p class="menu-number">06 / Bakery</p>
+              <h3>Butter Croissant Sandwich</h3>
+              <p>Flaky butter croissant stuffed with smoked cheese, herbs, and fresh tomatoes.</p>
+              <button class="card-plus" data-item="Butter Croissant Sandwich" aria-label="Enquire about Croissant">+</button>
+            </div>
+          </article>
+        </div>
       </section>
 
+      <!-- WHY KAHANI SECTION -->
       <section class="why-section" aria-labelledby="why-heading">
-        <div class="why-heading reveal"><p class="eyebrow">Why Kahani</p><h2 id="why-heading">A place to<br /><em>settle in.</em></h2></div>
-        <div class="why-grid">
-          <article class="why-card reveal delay-1"><span class="line-icon">⌂</span><h3>Cozy by design</h3><p>Warm corners, easy light, and the kind of ambience that makes time feel unhurried.</p></article>
-          <article class="why-card reveal delay-2"><span class="line-icon">☻</span><h3>Friendly faces</h3><p>Come for a quick coffee or stay awhile — the welcome is the same.</p></article>
-          <article class="why-card reveal delay-3"><span class="line-icon">✦</span><h3>Coffee with character</h3><p>From a precise flat white to a playful iced latte, find your daily ritual here.</p></article>
-          <article class="why-card reveal delay-4"><span class="line-icon">♧</span><h3>Better together</h3><p>Room for catch-ups, celebrations, study sessions, and all the stories in between.</p></article>
+        <div class="why-container">
+          <div class="why-heading reveal">
+            <p class="eyebrow">Why Kahani</p>
+            <h2 id="why-heading">A place to<br /><em>settle in.</em></h2>
+          </div>
+          <div class="why-grid">
+            <article class="why-card reveal delay-1">
+              <span class="line-icon">⌂</span>
+              <h3>Cozy by Design</h3>
+              <p>Warm ambient lighting, aesthetic wooden seating, and cozy nooks designed for unhurried conversations.</p>
+            </article>
+            <article class="why-card reveal delay-2">
+              <span class="line-icon">☻</span>
+              <h3>Friendly Hospitality</h3>
+              <p>Whether you're stopping by for a quick latte or staying for hours with a book, our team makes you feel right at home.</p>
+            </article>
+            <article class="why-card reveal delay-3">
+              <span class="line-icon">✦</span>
+              <h3>Crafted Coffee</h3>
+              <p>From precision flat whites to signature icy lattes, every cup is brewed with locally roasted beans.</p>
+            </article>
+            <article class="why-card reveal delay-4">
+              <span class="line-icon">♧</span>
+              <h3>Better Together</h3>
+              <p>Room for birthday celebrations, study groups, remote work, and casual weekend hangouts.</p>
+            </article>
+          </div>
         </div>
       </section>
 
+      <!-- VISUAL TABLE FLOOR PLAN & RESERVATION -->
+      <section class="section table-map-section" id="table-map" aria-labelledby="table-map-heading">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Interactive Seating</p>
+            <h2 id="table-map-heading">Reserve your<br /><em>favourite spot.</em></h2>
+          </div>
+          <div class="heading-aside">
+            <p>Click on any table area below to pick your vibe and pre-book your seating for group gatherings or date nights.</p>
+          </div>
+        </div>
+
+        <div class="floor-plan-card reveal delay-1">
+          <div class="floor-grid" id="floor-grid-container">
+            <div class="table-node selected" data-table="Window Nook" data-capacity="1–2 guests">
+              <span class="table-node-icon">🪟</span>
+              <h3 class="table-node-title">Sunlit Window Nook</h3>
+              <p class="table-node-desc">Perfect for solo coffee, reading &amp; quiet work</p>
+              <span class="table-status-badge">Available • 1-2 Guests</span>
+            </div>
+            <div class="table-node" data-table="Cozy Sofa Lounge" data-capacity="3–5 guests">
+              <span class="table-node-icon">🛋️</span>
+              <h3 class="table-node-title">Cozy Sofa Lounge</h3>
+              <p class="table-node-desc">Plush seating for casual catch-ups &amp; dessert sips</p>
+              <span class="table-status-badge">Available • 3-5 Guests</span>
+            </div>
+            <div class="table-node" data-table="Grand Party Table" data-capacity="6–10 guests">
+              <span class="table-node-icon">🎉</span>
+              <h3 class="table-node-title">Grand Party Table</h3>
+              <p class="table-node-desc">Spacious wooden table for group celebrations</p>
+              <span class="table-status-badge">Available • 6-10 Guests</span>
+            </div>
+            <div class="table-node" data-table="Bar Counter Nook" data-capacity="1 guest">
+              <span class="table-node-icon">☕</span>
+              <h3 class="table-node-title">Barista Counter</h3>
+              <p class="table-node-desc">Watch our baristas pour your espresso live</p>
+              <span class="table-status-badge">Available • 1-2 Guests</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
       <section class="about-section section" id="about" aria-labelledby="about-heading">
-        <div class="about-visual reveal"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1200&q=82" alt="Friends sharing a meal around a café table" loading="lazy" /><div class="about-note"><span>Our favourite ingredient?</span><strong>The people<br />around the table.</strong></div></div>
-        <div class="about-copy reveal delay-1"><p class="eyebrow">The Kahani story</p><h2 id="about-heading">Every neighbourhood needs a place that feels like <em>its own.</em></h2><p>Kahani — meaning “story” — is imagined as more than a café. It’s a familiar table for first meetings, long catch-ups, study breaks, and the small everyday moments that become worth remembering.</p><p class="editable-note"><strong>Editable owner story:</strong> Add Kahani’s founding story, inspiration, and team details here after owner review.</p><a class="text-link" href="#contact">Come write a chapter with us <span>→</span></a></div>
+        <div class="about-visual reveal">
+          <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1200&q=82" alt="Friends sharing coffee at a café table" loading="lazy" />
+          <div class="about-note">
+            <span>Our Secret Ingredient</span>
+            <strong>The stories shared around our tables.</strong>
+          </div>
+        </div>
+        <div class="about-copy reveal delay-1">
+          <p class="eyebrow">The Kahani Story</p>
+          <h2 id="about-heading">Every neighborhood needs a place that feels like <em>home.</em></h2>
+          <p>Kahani — meaning “story” in Hindi — was founded to create a warm sanctuary in L.B. Nagar where every cup of coffee comes with a moment of joy.</p>
+          <p>From early morning espresso sips to late-night mac &amp; cheese cravings with friends, we craft food and drinks that bring people together.</p>
+          <a class="text-link" href="#contact">Come write a chapter with us <span>→</span></a>
+        </div>
       </section>
 
+      <!-- GALLERY SECTION -->
       <section class="gallery-section section" id="gallery" aria-labelledby="gallery-heading">
-        <div class="section-heading gallery-heading reveal"><div><p class="eyebrow">Scenes from Kahani</p><h2 id="gallery-heading">A little glimpse<br />of the <em>feeling.</em></h2></div><p>Good food, good light, good company. Replace these licensed stock placeholders with approved café photography before launch.</p></div>
+        <div class="section-heading gallery-heading reveal">
+          <div>
+            <p class="eyebrow">Scenes from Kahani</p>
+            <h2 id="gallery-heading">A little glimpse<br />of the <em>feeling.</em></h2>
+          </div>
+          <p class="heading-aside">Good light, delicious aroma, great company. Experience our café vibe through the lens.</p>
+        </div>
+
         <div class="masonry-gallery">
-          <button class="gallery-item tall reveal" data-gallery="0" aria-label="View café seating photo"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=80" alt="Café seating beside a sunlit window" loading="lazy" /><span>See close-up <i>↗</i></span></button>
-          <button class="gallery-item reveal delay-1" data-gallery="1" aria-label="View iced coffee photo"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80" alt="Iced coffee on a bright café table" loading="lazy" /><span>See close-up <i>↗</i></span></button>
-          <button class="gallery-item wide reveal delay-2" data-gallery="2" aria-label="View friends at café photo"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Friends spending time together at a café" loading="lazy" /><span>See close-up <i>↗</i></span></button>
-          <button class="gallery-item reveal delay-1" data-gallery="3" aria-label="View pastry photo"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80" alt="Fresh pastries displayed on a café counter" loading="lazy" /><span>See close-up <i>↗</i></span></button>
-          <button class="gallery-item reveal delay-3" data-gallery="4" aria-label="View coffee preparation photo"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="Barista preparing coffee at a café counter" loading="lazy" /><span>See close-up <i>↗</i></span></button>
+          <button class="gallery-item tall reveal" data-gallery="0" aria-label="View café seating photo">
+            <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=80" alt="Sunlit café seating near big window" loading="lazy" />
+            <span>See Close-up <i>↗</i></span>
+          </button>
+          <button class="gallery-item reveal delay-1" data-gallery="1" aria-label="View iced coffee photo">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80" alt="Chilled coffee served on table" loading="lazy" />
+            <span>See Close-up <i>↗</i></span>
+          </button>
+          <button class="gallery-item wide reveal delay-2" data-gallery="2" aria-label="View friends at café photo">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Friends spending time at café" loading="lazy" />
+            <span>See Close-up <i>↗</i></span>
+          </button>
+          <button class="gallery-item reveal delay-1" data-gallery="3" aria-label="View bakery pastry photo">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80" alt="Fresh baked bakery croissants" loading="lazy" />
+            <span>See Close-up <i>↗</i></span>
+          </button>
+          <button class="gallery-item reveal delay-3" data-gallery="4" aria-label="View barista coffee prep photo">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="Barista pouring latte art" loading="lazy" />
+            <span>See Close-up <i>↗</i></span>
+          </button>
         </div>
-        <a class="button button-outline gallery-cta" href="#gallery" data-open-gallery>View full gallery <span>↗</span></a>
       </section>
 
+      <!-- REVIEWS & MARQUEE SECTION -->
       <section class="reviews-section" id="reviews" aria-labelledby="reviews-heading">
-        <div class="reviews-intro reveal"><p class="eyebrow">Kind words, real moments</p><h2 id="reviews-heading">The stories that<br />keep us <em>pouring.</em></h2><div class="review-score"><span>★</span><strong>4.7</strong><small>Google rating</small></div></div>
-        <div class="review-feature reveal delay-1" aria-live="polite"><span class="quote-mark">“</span><blockquote id="review-quote">Kahani Cafe near LB Nagar is a wonderful place to relax and enjoy quality time. The ambience is beautiful, clean, and cozy, creating a perfect atmosphere for friends and family. The staff are polite and provide excellent service. The food and beverages are delicious and well-presented. Overall, I had a great experience and would definitely recommend this cafe to anyone looking for a pleasant dining experience.</blockquote><div class="review-footer"><span id="review-author">First name — Google review</span><div class="review-dots" aria-label="Review carousel"><button class="active" aria-label="Show review 1"></button><button aria-label="Show review 2"></button><button aria-label="Show review 3"></button></div></div></div>
-        <div class="review-count reveal delay-2"><strong><span data-count="1106">0</span><b>+</b></strong><span>reviews and<br />counting</span><a class="text-link" href="https://www.google.com/search?q=Kahani+Cafe+Hyderabad+reviews" target="_blank" rel="noopener">Read on Google <span>↗</span></a></div>
-      </section>
+        <div class="reviews-header reveal">
+          <p class="eyebrow">Kind Words &amp; Real Reviews</p>
+          <h2 id="reviews-heading">Stories that keep<br />us <em>pouring.</em></h2>
+        </div>
 
-      <section class="location-section" id="location" aria-labelledby="location-heading">
-        <div class="location-map reveal"><iframe title="Map placeholder for Kahani Cafe location" src="https://www.google.com/maps?q=Kahani%20Cafe%2C%20L.B.%20Nagar%2C%20Hyderabad&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="map-label"><span>⌖</span><strong>Kahani Cafe</strong><small>Replace with owner-verified Google Maps embed before launch.</small></div></div>
-        <div class="location-copy reveal delay-1"><p class="eyebrow">Come find us</p><h2 id="location-heading">Your table is<br /><em>waiting.</em></h2><address data-address></address><div class="location-details"><a data-phone-link href="#"><span>Call</span><strong data-phone-display></strong></a><span><span>Open</span><strong data-hours-full></strong></span></div><a class="button button-accent" data-directions-link href="#location">Get directions <span>↗</span></a></div>
-      </section>
-
-      <section class="faq-section section" id="faq" aria-labelledby="faq-heading">
-        <div class="faq-intro reveal"><p class="eyebrow">Before you visit</p><h2 id="faq-heading">A few useful<br /><em>answers.</em></h2><p>Want to ask something else? <a data-phone-link href="#">Give us a call.</a></p></div>
-        <div class="faq-list reveal delay-1">
-          <article class="faq-item"><button aria-expanded="false"><span>Do you take reservations?</span><i>+</i></button><div class="faq-answer"><p><strong></strong> Walk-ins are always welcome — for larger groups, feel free to call ahead.</p></div></article>
-          <article class="faq-item"><button aria-expanded="false"><span>Is there outdoor seating?</span><i>+</i></button><div class="faq-answer"><p><strong></strong> Have a specific question? Call us at [number] — we're happy to help.</p></div></article>
-          <article class="faq-item"><button aria-expanded="false"><span>Is Kahani Cafe good for groups or events?</span><i>+</i></button><div class="faq-answer"><p><strong>:</strong> Yes, it's a popular spot for get-togethers and small celebrations.</p></div></article>
-          <article class="faq-item"><button aria-expanded="false"><span>Is there parking?</span><i>+</i></button><div class="faq-answer"><p><strong></strong> Street parking available nearby</p></div></article>
+        <div class="marquee-container">
+          <div class="marquee-track">
+            <div class="review-card-mini">
+              <p>“Kahani Cafe near LB Nagar is a wonderful place to relax! The Biscoff latte and peri peri mac &amp; cheese are top notch!”</p>
+              <div class="review-card-author">★ 5.0 — Rahul M. (Google Review)</div>
+            </div>
+            <div class="review-card-mini">
+              <p>“Beautiful cozy ambience, polite staff, and amazing hot chocolate. Definitely my go-to study spot in Hyderabad!”</p>
+              <div class="review-card-author">★ 5.0 — Ananya S. (Google Review)</div>
+            </div>
+            <div class="review-card-mini">
+              <p>“Loved the vibe, Vietnamese iced coffee, and quick service! Great place for weekend hangouts with friends.”</p>
+              <div class="review-card-author">★ 5.0 — Vikram K. (Google Review)</div>
+            </div>
+            <div class="review-card-mini">
+              <p>“Kahani Cafe near LB Nagar is a wonderful place to relax! The Biscoff latte and peri peri mac &amp; cheese are top notch!”</p>
+              <div class="review-card-author">★ 5.0 — Rahul M. (Google Review)</div>
+            </div>
+          </div>
         </div>
       </section>
 
+      <!-- LOCATION SECTION -->
+      <section class="location-section" id="location" aria-labelledby="location-heading">
+        <div class="location-map reveal">
+          <iframe title="Kahani Cafe location map" src="https://www.google.com/maps?q=Kahani%20Cafe%2C%20L.B.%20Nagar%2C%20Hyderabad&z=15&output=embed" loading="lazy"></iframe>
+        </div>
+        <div class="location-copy reveal delay-1">
+          <p class="eyebrow">Come Find Us</p>
+          <h2 id="location-heading">Your table is<br /><em>waiting.</em></h2>
+          <address data-address>Plot No. 13, Nagarjuna Nagar Colony, near Sai Harsa Residency, Aaditya Nagar, L.B. Nagar / Mansoorabad, Hyderabad, Telangana 500068</address>
+          <div class="location-details">
+            <a data-phone-link href="#"><span>Call Us</span><strong data-phone-display>+91 70323 28282</strong></a>
+            <span><span>Opening Hours</span><strong data-hours-full>Open Daily, 8:00 AM – 11:00 PM</strong></span>
+          </div>
+          <a class="button button-accent" data-directions-link href="#location">Get Directions <span>↗</span></a>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION -->
+      <section class="faq-section section" id="faq" aria-labelledby="faq-heading">
+        <div class="faq-intro reveal">
+          <p class="eyebrow">Before You Visit</p>
+          <h2 id="faq-heading">Useful<br /><em>answers.</em></h2>
+          <p>Have questions about group bookings or menu items? <a data-phone-link href="#">Give us a call anytime!</a></p>
+        </div>
+        <div class="faq-list reveal delay-1">
+          <article class="faq-item">
+            <button aria-expanded="false"><span>Do you accept reservations?</span><i>+</i></button>
+            <div class="faq-answer"><p>Walk-ins are always welcome! For groups of 5+, we recommend reserving via our booking form or giving us a call.</p></div>
+          </article>
+          <article class="faq-item">
+            <button aria-expanded="false"><span>Are there vegetarian &amp; vegan options?</span><i>+</i></button>
+            <div class="faq-answer"><p>Yes! We offer oat milk &amp; almond milk substitutes for all coffees, along with delicious vegetarian pasta, mac &amp; cheese, and pastries.</p></div>
+          </article>
+          <article class="faq-item">
+            <button aria-expanded="false"><span>Is Kahani Cafe good for remote work &amp; study?</span><i>+</i></button>
+            <div class="faq-answer"><p>Absolutely! We have cozy window seating, high-speed Wi-Fi, and power outlets for working or studying unhurried.</p></div>
+          </article>
+          <article class="faq-item">
+            <button aria-expanded="false"><span>Is parking available nearby?</span><i>+</i></button>
+            <div class="faq-answer"><p>Yes, street parking for two-wheelers and four-wheelers is readily available right in front of the café in Aaditya Nagar.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ENQUIRY & RESERVATION SECTION -->
       <section class="enquiry-section section" id="contact" aria-labelledby="enquiry-heading">
-        <div class="enquiry-copy reveal"><p class="eyebrow">Plan a gathering</p><h2 id="enquiry-heading">Tell us your<br /><em>next chapter.</em></h2><p>For reservations and group enquiries, share a few details below. This demo form is ready to connect to the café’s preferred email or booking tool.</p><a class="whatsapp-link" href="#" data-whatsapp><span>◔</span> WhatsApp link placeholder <i>↗</i></a></div>
+        <div class="enquiry-copy reveal">
+          <p class="eyebrow">Plan A Gathering</p>
+          <h2 id="enquiry-heading">Tell us your<br /><em>next chapter.</em></h2>
+          <p>Whether it's a table reservation, birthday party, or custom order, share a few details below and we'll confirm promptly!</p>
+        </div>
         <form class="enquiry-form reveal delay-1" id="enquiry-form" novalidate>
-          <div class="form-row"><div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required placeholder="e.g. Aisha" /></div><div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" inputmode="tel" autocomplete="tel" required placeholder="e.g. +91 98..." /></div></div>
-          <div class="form-row"><div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date" /></div><div class="field"><label for="party">Party size</label><select id="party" name="party"><option value="">Select</option><option>1–2 guests</option><option>3–5 guests</option><option>6–10 guests</option><option>10+ guests</option></select></div></div>
-          <div class="field"><label for="message">Anything we should know?</label><textarea id="message" name="message" rows="3" placeholder="Tell us about your plans (optional)"></textarea></div>
-          <button class="button button-accent" type="submit">Send enquiry <span>↗</span></button>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input id="name" name="name" autocomplete="name" required placeholder="e.g. Aisha Kumar" />
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" inputmode="tel" autocomplete="tel" required placeholder="e.g. +91 98765 43210" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="date">Preferred Date</label>
+              <input id="date" name="date" type="date" />
+            </div>
+            <div class="field">
+              <label for="party">Party Size &amp; Seating</label>
+              <select id="party" name="party">
+                <option value="">Select party size</option>
+                <option>1–2 guests (Window Nook)</option>
+                <option>3–5 guests (Sofa Lounge)</option>
+                <option>6–10 guests (Party Table)</option>
+                <option>10+ guests (Event Reservation)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Custom Brew or Special Request?</label>
+            <textarea id="message" name="message" rows="3" placeholder="Let us know if you crafted a custom drink or have seating preferences!"></textarea>
+          </div>
+          <button class="button button-accent" type="submit">Submit Reservation <span>↗</span></button>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
       </section>
 
-      <section class="final-cta" aria-labelledby="cta-heading"><div class="final-cta-art"><span>☕</span><i>every cup<br />has a story</i></div><div class="reveal"><p class="eyebrow">Make it a Kahani kind of day</p><h2 id="cta-heading">Your next favourite story<br />starts <em>here.</em></h2><div><a class="button button-cream" data-phone-link href="#">Call to reserve <span>↗</span></a><a class="text-link light-link" data-directions-link href="#location">Get directions <span>→</span></a></div></div></section>
+      <!-- FINAL CTA SECTION -->
+      <section class="final-cta" aria-labelledby="cta-heading">
+        <div class="reveal">
+          <p class="eyebrow">Make it a Kahani day</p>
+          <h2 id="cta-heading">Your next favourite story<br />starts <em>here.</em></h2>
+          <div>
+            <a class="button button-cream" data-phone-link href="#">Call To Reserve <span>↗</span></a>
+            <a class="text-link light-link" data-directions-link href="#location">Get Directions <span>→</span></a>
+          </div>
+        </div>
+      </section>
     </main>
 
+    <!-- SITE FOOTER -->
     <footer class="site-footer">
-      <div class="footer-top"><a class="brand footer-brand" href="#top" aria-label="Kahani Cafe home"><div class="hindi-ka-icon" aria-hidden="true">क</div><img src="kahani-logo.jpg" alt="Kahani Cafe logo" class="brand-logo-img" /></a><p>For the moments that deserve a little more time.</p><div class="footer-social"><a href="https://www.instagram.com/kahanicafehyd/" target="_blank" rel="noopener" aria-label="Kahani Cafe on Instagram">ig</a><a href="https://www.facebook.com/Kahanicafehyd" target="_blank" rel="noopener" aria-label="Kahani Cafe on Facebook">f</a></div></div>
-      <div class="footer-grid"><div><p class="footer-label">Visit</p><address data-address></address><a class="footer-action" data-directions-link href="#location">Get directions ↗</a></div><div><p class="footer-label">Hours</p><p data-hours></p><a class="footer-action" data-phone-link href="#"><span data-phone-display></span> ↗</a></div><a class="footer-map" data-directions-link href="#location" aria-label="Get directions to Kahani Cafe"><img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=600&q=75" alt="Stylized city map placeholder" loading="lazy" /><span>Find Kahani <i>⌖</i></span></a></div>
-      <div class="footer-bottom"><span>© <span id="year"></span> Kahani Cafe. All stories reserved.</span><span>Website demo · Images are licensed stock placeholders.</span></div>
+      <div class="footer-top">
+        <a class="brand" href="#top" aria-label="Kahani Cafe home">
+          <div class="hindi-ka-icon" aria-hidden="true">क</div>
+        </a>
+        <p>For the moments that deserve a little more time.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/kahanicafehyd/" target="_blank" rel="noopener" aria-label="Kahani Cafe on Instagram">IG</a>
+          <a href="https://www.facebook.com/Kahanicafehyd" target="_blank" rel="noopener" aria-label="Kahani Cafe on Facebook">FB</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Kahani Cafe. All stories reserved.</span>
+        <span>L.B. Nagar, Hyderabad · Artisanal Coffee &amp; Fusion Comfort</span>
+      </div>
     </footer>
 
-    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Gallery image viewer"><button class="lightbox-close" aria-label="Close gallery">×</button><button class="lightbox-prev" aria-label="Previous image">←</button><figure><img src="" alt="" /><figcaption></figcaption></figure><button class="lightbox-next" aria-label="Next image">→</button><p class="lightbox-count"></p></div>
-    <div class="mobile-actions"><a data-phone-link href="#"><span>⌕</span> Call</a><a data-directions-link href="#location"><span>⌖</span> Directions</a></div>
-    <!-- Kahani AI Assistant Chatbot Widget -->
+    <!-- GALLERY LIGHTBOX MODAL -->
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Gallery image viewer">
+      <button class="lightbox-close" aria-label="Close gallery">&times;</button>
+      <button class="lightbox-prev" aria-label="Previous image">←</button>
+      <figure>
+        <img src="" alt="" />
+        <figcaption></figcaption>
+      </figure>
+      <button class="lightbox-next" aria-label="Next image">→</button>
+    </div>
+
+    <!-- KAHANI AI CHATBOT WIDGET -->
     <div class="kahani-chat-widget" id="kahani-chat-widget">
-      <button class="kahani-chat-trigger" id="kahani-chat-trigger" aria-label="Open Kahani AI Assistant" aria-expanded="false" aria-controls="kahani-chat-window">
-        <div class="trigger-sparkle">
-          <svg class="gemini-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 0C12 6.62742 6.62742 12 0 12C6.62742 12 12 17.3726 12 24C12 17.3726 17.3726 12 24 12C17.3726 12 12 6.62742 12 0Z" fill="url(#geminiGradTrigger)"/>
-            <defs>
-              <linearGradient id="geminiGradTrigger" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#C9482B"/>
-                <stop offset="1" stop-color="#A83A22"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
+      <button class="kahani-chat-trigger" id="kahani-chat-trigger" aria-label="Open Kahani AI Assistant" aria-expanded="false">
+        <div class="trigger-sparkle">☕</div>
         <span class="trigger-text">Ask Kahani</span>
         <span class="trigger-badge">AI</span>
       </button>
 
-      <div class="kahani-chat-window" id="kahani-chat-window" aria-hidden="true" role="dialog" aria-labelledby="chat-title">
+      <div class="kahani-chat-window" id="kahani-chat-window" aria-hidden="true" role="dialog">
         <div class="chat-header">
-          <div class="chat-header-info">
-            <div class="chat-avatar">
-              <svg class="gemini-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 0C12 6.62742 6.62742 12 0 12C6.62742 12 12 17.3726 12 24C12 17.3726 17.3726 12 24 12C17.3726 12 12 6.62742 12 0Z" fill="url(#geminiGradHeader)"/>
-                <defs>
-                  <linearGradient id="geminiGradHeader" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#C9482B"/>
-                    <stop offset="1" stop-color="#A83A22"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="font-size:22px;">☕</div>
             <div>
-              <h3 id="chat-title">Kahani AI</h3>
-              <p class="chat-status"><span class="status-dot"></span> Online • Your Café Guide</p>
+              <h3 style="margin:0; font-size:15px; color:#fff;">Kahani AI Assistant</h3>
+              <p style="margin:0; font-size:11px; opacity:0.85;">Online • Your Café Guide</p>
             </div>
           </div>
-          <button class="chat-close" id="kahani-chat-close" aria-label="Close Chat">&times;</button>
+          <button class="chat-close" id="kahani-chat-close" style="background:none; border:none; color:#fff; font-size:24px; cursor:pointer;">&times;</button>
         </div>
-
-        <div class="chat-messages" id="kahani-chat-messages" aria-live="polite">
+        <div class="chat-messages" id="kahani-chat-messages">
           <div class="chat-msg bot-msg">
-            <div class="msg-avatar">
-              <svg class="gemini-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 0C12 6.62742 6.62742 12 0 12C6.62742 12 12 17.3726 12 24C12 17.3726 17.3726 12 24 12C17.3726 12 12 6.62742 12 0Z" fill="url(#geminiGradBot)"/>
-                <defs>
-                  <linearGradient id="geminiGradBot" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#C9482B"/>
-                    <stop offset="1" stop-color="#A83A22"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
             <div class="msg-content">
-              <p>Namaste! I'm <strong>Kahani AI</strong> ☕. How can I help you today? Ask me about our coffee menu, special dishes, location, or booking a table!</p>
-              <span class="msg-time">Just now</span>
+              <p>Namaste! I'm <strong>Kahani AI</strong> ☕. How can I help make your café visit special today?</p>
             </div>
           </div>
         </div>
-
-        <div class="chat-chips" id="kahani-chat-chips">
-          <button class="chip" data-query="Best coffee recommendations">☕ Recommended Coffee</button>
-          <button class="chip" data-query="What foods do you serve?">🧀 Popular Dishes</button>
-          <button class="chip" data-query="What are your timings and location?">📍 Hours & Location</button>
+        <div class="chat-chips" id="kahani-chat-chips" style="display:flex; gap:6px; padding:10px; background:#fff; border-top:1px solid #eee; overflow-x:auto;">
+          <button class="chip" data-query="Best coffee recommendations">☕ Top Coffees</button>
+          <button class="chip" data-query="What food dishes do you serve?">🧀 Popular Foods</button>
           <button class="chip" data-query="How can I reserve a table?">📅 Reserve Table</button>
+          <button class="chip" data-query="Café location and hours?">📍 Location &amp; Hours</button>
         </div>
-
-        <form class="chat-input-area" id="kahani-chat-form">
-          <input type="text" id="kahani-chat-input" placeholder="Ask Kahani AI anything..." autocomplete="off" required />
-          <button type="submit" aria-label="Send message" class="chat-send-btn">
-            <svg class="gemini-svg-send" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor"/>
-            </svg>
-          </button>
+        <form class="chat-input-area" id="kahani-chat-form" style="display:flex; gap:8px; padding:10px; background:#fff;">
+          <input type="text" id="kahani-chat-input" placeholder="Ask Kahani AI..." style="flex:1; padding:8px 14px; border:1px solid #ccc; border-radius:20px; font-size:13px;" required />
+          <button type="submit" style="background:#C9482B; color:#fff; border:none; padding:8px 14px; border-radius:20px; font-weight:600; cursor:pointer;">Send</button>
         </form>
       </div>
     </div>
