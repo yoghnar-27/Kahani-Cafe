@@ -91,4 +91,149 @@ const gallery = $$('.gallery-item img').map(img => ({ src: img.currentSrc || img
 function showGalleryImage(index) { galleryIndex = (index + gallery.length) % gallery.length; lightboxImage.classList.remove('visible'); setTimeout(() => { lightboxImage.src = gallery[galleryIndex].src; lightboxImage.alt = gallery[galleryIndex].alt; lightboxCaption.textContent = gallery[galleryIndex].alt; $('.lightbox-count').textContent = `${galleryIndex + 1} / ${gallery.length}`; lightboxImage.classList.add('visible'); }, 120); }
 function openLightbox(index) { lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; showGalleryImage(index); $('.lightbox-close').focus(); }
 function closeLightbox() { lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+
 $$('.gallery-item').forEach((item, index) => item.addEventListener('click', () => openLightbox(index))); $('[data-open-gallery]').addEventListener('click', event => { event.preventDefault(); openLightbox(0); }); $('.lightbox-close').addEventListener('click', closeLightbox); $('.lightbox-prev').addEventListener('click', () => showGalleryImage(galleryIndex - 1)); $('.lightbox-next').addEventListener('click', () => showGalleryImage(galleryIndex + 1)); lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+
+// --- Kahani AI Assistant Chatbot (Gemini Powered) ---
+const chatTrigger = $('#kahani-chat-trigger');
+const chatWindow = $('#kahani-chat-window');
+const chatClose = $('#kahani-chat-close');
+const chatForm = $('#kahani-chat-form');
+const chatInput = $('#kahani-chat-input');
+const chatMessages = $('#kahani-chat-messages');
+const chatChips = $$('.chip');
+
+function toggleKahaniChat(open) {
+  const isOpen = open !== undefined ? open : !chatWindow.classList.contains('is-open');
+  chatWindow.classList.toggle('is-open', isOpen);
+  chatWindow.setAttribute('aria-hidden', String(!isOpen));
+  chatTrigger.setAttribute('aria-expanded', String(isOpen));
+  if (isOpen) {
+    chatInput.focus();
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+}
+
+if (chatTrigger) {
+  chatTrigger.addEventListener('click', () => toggleKahaniChat());
+  chatClose.addEventListener('click', () => toggleKahaniChat(false));
+}
+
+function appendUserMessage(text) {
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const msgHtml = `
+    <div class="chat-msg user-msg">
+      <div class="msg-content">
+        <p>${escapeHtml(text)}</p>
+        <span class="msg-time">${time}</span>
+      </div>
+    </div>
+  `;
+  chatMessages.insertAdjacentHTML('beforeend', msgHtml);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function showTypingIndicator() {
+  const typingHtml = `
+    <div class="chat-msg bot-msg" id="kahani-typing">
+      <div class="msg-avatar">
+        <svg class="gemini-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 0C12 6.62742 6.62742 12 0 12C6.62742 12 12 17.3726 12 24C12 17.3726 17.3726 12 24 12C17.3726 12 12 6.62742 12 0Z" fill="url(#geminiGradTyping)"/>
+          <defs>
+            <linearGradient id="geminiGradTyping" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#4E9FDF"/><stop offset="0.5" stop-color="#9A59B5"/><stop offset="1" stop-color="#E96657"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="msg-content typing-indicator">
+        <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+      </div>
+    </div>
+  `;
+  chatMessages.insertAdjacentHTML('beforeend', typingHtml);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function removeTypingIndicator() {
+  const indicator = $('#kahani-typing');
+  if (indicator) indicator.remove();
+}
+
+function appendKahaniMessage(text) {
+  removeTypingIndicator();
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const msgHtml = `
+    <div class="chat-msg bot-msg">
+      <div class="msg-avatar">
+        <svg class="gemini-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 0C12 6.62742 6.62742 12 0 12C6.62742 12 12 17.3726 12 24C12 17.3726 17.3726 12 24 12C17.3726 12 12 6.62742 12 0Z" fill="url(#geminiGradMsg)"/>
+          <defs>
+            <linearGradient id="geminiGradMsg" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#4E9FDF"/><stop offset="0.5" stop-color="#9A59B5"/><stop offset="1" stop-color="#E96657"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="msg-content">
+        <p>${text}</p>
+        <span class="msg-time">${time}</span>
+      </div>
+    </div>
+  `;
+  chatMessages.insertAdjacentHTML('beforeend', msgHtml);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function generateKahaniResponse(input) {
+  const query = input.toLowerCase();
+  
+  if (query.includes('coffee') || query.includes('drink') || query.includes('latte') || query.includes('recommend')) {
+    return 'Our top house specialties are the ☕ <strong>Biscoff Latte</strong> (with caramelized biscuit twist), 🥤 <strong>Vietnamese Latte</strong> (chilled & rich), and our warm, velvety 🍫 <strong>Hot Chocolate</strong>!';
+  } else if (query.includes('food') || query.includes('dish') || query.includes('mac') || query.includes('eat') || query.includes('snack') || query.includes('brownie')) {
+    return 'We serve delicious comfort food! Try our 🧀 <strong>Peri Peri Mac & Cheese</strong>, signature desserts like our fudgy 🍫 <strong>Brownie</strong>, or our Indo-Chinese fusion bites!';
+  } else if (query.includes('time') || query.includes('hour') || query.includes('open') || query.includes('location') || query.includes('where') || query.includes('address') || query.includes('place')) {
+    return `Kahani Cafe is open daily from ⏰ <strong>${SITE.hours.time}</strong>.<br />📍 We are located at: <strong>${SITE.locationLabel}</strong> (${SITE.locationDetail}).`;
+  } else if (query.includes('book') || query.includes('reserve') || query.includes('table') || query.includes('party') || query.includes('call')) {
+    return `You can reserve a table by filling out our enquiry form on the page or by calling us directly at 📞 <strong>${SITE.phoneDisplay}</strong>!`;
+  } else if (query.includes('review') || query.includes('rating') || query.includes('star')) {
+    return `Kahani Cafe is rated ⭐ <strong>${SITE.rating} / 5 stars</strong> from over 1,100+ happy Google reviews!`;
+  } else if (query.includes('hi') || query.includes('hello') || query.includes('hey') || query.includes('namaste')) {
+    return 'Hello there! 👋 Welcome to Kahani Cafe. How can I help make your visit special today?';
+  } else {
+    return 'I am <strong>Kahani AI</strong> ☕! Feel free to ask me about our coffee recommendations, food menu, café timings, location in L.B. Nagar, or booking a table for your next gathering.';
+  }
+}
+
+function handleUserSubmit(text) {
+  if (!text.trim()) return;
+  appendUserMessage(text);
+  chatInput.value = '';
+  showTypingIndicator();
+
+  setTimeout(() => {
+    const response = generateKahaniResponse(text);
+    appendKahaniMessage(response);
+  }, 750);
+}
+
+if (chatForm) {
+  chatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    handleUserSubmit(chatInput.value);
+  });
+}
+
+chatChips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    const query = chip.dataset.query;
+    handleUserSubmit(query);
+  });
+});
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, function(m) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+  });
+}
+
