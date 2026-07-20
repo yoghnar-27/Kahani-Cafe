@@ -141,7 +141,7 @@ function showTypingIndicator() {
           <path d="M12 0C12 6.62742 6.62742 12 0 12C6.62742 12 12 17.3726 12 24C12 17.3726 17.3726 12 24 12C17.3726 12 12 6.62742 12 0Z" fill="url(#geminiGradTyping)"/>
           <defs>
             <linearGradient id="geminiGradTyping" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#4E9FDF"/><stop offset="0.5" stop-color="#9A59B5"/><stop offset="1" stop-color="#E96657"/>
+              <stop stop-color="#C9482B"/><stop offset="1" stop-color="#A83A22"/>
             </linearGradient>
           </defs>
         </svg>
@@ -170,7 +170,7 @@ function appendKahaniMessage(text) {
           <path d="M12 0C12 6.62742 6.62742 12 0 12C6.62742 12 12 17.3726 12 24C12 17.3726 17.3726 12 24 12C17.3726 12 12 6.62742 12 0Z" fill="url(#geminiGradMsg)"/>
           <defs>
             <linearGradient id="geminiGradMsg" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#4E9FDF"/><stop offset="0.5" stop-color="#9A59B5"/><stop offset="1" stop-color="#E96657"/>
+              <stop stop-color="#C9482B"/><stop offset="1" stop-color="#A83A22"/>
             </linearGradient>
           </defs>
         </svg>
