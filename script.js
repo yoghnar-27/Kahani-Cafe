@@ -58,41 +58,43 @@ $('#local-business-schema').textContent = JSON.stringify({
 const toggle = $('.menu-toggle'); const drawer = $('#mobile-drawer'); const scrim = $('.drawer-scrim'); const closeDrawer = () => { drawer.classList.remove('is-open'); scrim.classList.remove('is-open'); drawer.setAttribute('aria-hidden', 'true'); toggle.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
 toggle.addEventListener('click', () => { const open = !drawer.classList.contains('is-open'); drawer.classList.toggle('is-open', open); scrim.classList.toggle('is-open', open); drawer.setAttribute('aria-hidden', String(!open)); toggle.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : ''; if (open) $('.drawer-close').focus(); });
 $('.drawer-close').addEventListener('click', closeDrawer); scrim.addEventListener('click', closeDrawer); $$('.mobile-drawer nav a').forEach(a => a.addEventListener('click', closeDrawer));
-document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeDrawer(); closeLightbox(); } });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeDrawer(); closeLightbox(); if (typeof toggleKahaniChat === 'function') toggleKahaniChat(false); } });
 
 // Header, active anchor and a very subtle image-only parallax effect.
 const header = $('.site-header'); const heroImage = $('.hero-image');
-window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 48); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) heroImage.style.transform = `translateY(${Math.min(window.scrollY * .13, 70)}px)`; }, { passive: true });
+window.addEventListener('scroll', () => { if (header) header.classList.toggle('scrolled', window.scrollY > 48); if (heroImage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) heroImage.style.transform = `translateY(${Math.min(window.scrollY * .13, 70)}px)`; }, { passive: true });
 const navSections = ['home','menu','gallery','about','contact'].map(id => document.getElementById(id));
 const navObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) $$('.desktop-nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)); }), { rootMargin: '-35% 0px -58% 0px' }); navSections.forEach(section => section && navObserver.observe(section));
 
 // On-scroll reveal and review counter.
 const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } }), { threshold: .12 }); $$('.reveal').forEach(el => revealObserver.observe(el));
-const counter = $('[data-count]'); const counterObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; const end = Number(counter.dataset.count); const started = performance.now(); const duration = 1300; const update = now => { const p = Math.min((now - started) / duration, 1); counter.textContent = Math.floor(end * (1 - Math.pow(1 - p, 3))).toLocaleString('en-IN'); if (p < 1) requestAnimationFrame(update); }; requestAnimationFrame(update); counterObserver.unobserve(counter); }), { threshold: .5 }); counterObserver.observe(counter);
+const counter = $('[data-count]'); const counterObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting || !counter) return; const end = Number(counter.dataset.count); const started = performance.now(); const duration = 1300; const update = now => { const p = Math.min((now - started) / duration, 1); counter.textContent = Math.floor(end * (1 - Math.pow(1 - p, 3))).toLocaleString('en-IN'); if (p < 1) requestAnimationFrame(update); }; requestAnimationFrame(update); counterObserver.unobserve(counter); }), { threshold: .5 }); if (counter) counterObserver.observe(counter);
 
 // Review carousel uses intentionally blank placeholders until the owner supplies approved, paraphrased reviews.
 let reviewIndex = 0; const quote = $('#review-quote'); const author = $('#review-author'); const dots = $$('.review-dots button');
-function showReview(index) { reviewIndex = index; quote.style.opacity = '0'; setTimeout(() => { quote.textContent = SITE.reviewPlaceholders[index].quote; author.textContent = SITE.reviewPlaceholders[index].author; quote.style.opacity = '1'; }, 150); dots.forEach((dot, i) => { dot.classList.toggle('active', i === index); dot.setAttribute('aria-current', i === index ? 'true' : 'false'); }); }
+function showReview(index) { if (!quote || !author) return; reviewIndex = index; quote.style.opacity = '0'; setTimeout(() => { quote.textContent = SITE.reviewPlaceholders[index].quote; author.textContent = SITE.reviewPlaceholders[index].author; quote.style.opacity = '1'; }, 150); dots.forEach((dot, i) => { dot.classList.toggle('active', i === index); dot.setAttribute('aria-current', i === index ? 'true' : 'false'); }); }
 dots.forEach((dot, index) => dot.addEventListener('click', () => showReview(index))); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => showReview((reviewIndex + 1) % SITE.reviewPlaceholders.length), 6000);
 
 // Accessible FAQ accordion.
-$$('.faq-item button').forEach(button => button.addEventListener('click', () => { const item = button.closest('.faq-item'); const open = button.getAttribute('aria-expanded') === 'true'; $$('.faq-item').forEach(other => { other.classList.remove('open'); $('button', other).setAttribute('aria-expanded', 'false'); }); if (!open) { item.classList.add('open'); button.setAttribute('aria-expanded', 'true'); } }));
+$$('.faq-item button').forEach(button => button.addEventListener('click', () => { const item = button.closest('.faq-item'); const open = button.getAttribute('aria-expanded') === 'true'; $$('.faq-item').forEach(other => { other.classList.remove('open'); const btn = $('button', other); if (btn) btn.setAttribute('aria-expanded', 'false'); }); if (!open && item) { item.classList.add('open'); button.setAttribute('aria-expanded', 'true'); } }));
 
-// Form demo validation. Replace submitDemoEnquiry with a secure form endpoint or booking provider integration before launch.
+// Form demo validation.
 const form = $('#enquiry-form'); const status = $('#form-status');
-form.addEventListener('submit', event => { event.preventDefault(); const name = $('#name'); const phone = $('#phone'); [name, phone].forEach(field => field.classList.remove('invalid')); if (!name.value.trim() || !phone.value.trim()) { [name, phone].filter(field => !field.value.trim()).forEach(field => field.classList.add('invalid')); status.className = 'form-status error'; status.textContent = 'Please add your name and phone number so the café can get back to you.'; return; } status.className = 'form-status success'; status.textContent = 'Thanks — your demo enquiry is ready. Connect this form to Kahani Cafe’s email or booking tool before launch.'; form.reset(); });
-$$('.card-plus').forEach(button => button.addEventListener('click', () => { $('#message').value = `I’d like to know more about ${button.dataset.item}.`; document.getElementById('contact').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setTimeout(() => $('#name').focus(), 500); }));
+if (form) {
+  form.addEventListener('submit', event => { event.preventDefault(); const name = $('#name'); const phone = $('#phone'); [name, phone].forEach(field => field && field.classList.remove('invalid')); if (!name || !phone || !name.value.trim() || !phone.value.trim()) { [name, phone].filter(field => field && !field.value.trim()).forEach(field => field.classList.add('invalid')); if (status) { status.className = 'form-status error'; status.textContent = 'Please add your name and phone number so the café can get back to you.'; } return; } if (status) { status.className = 'form-status success'; status.textContent = 'Thanks — your demo enquiry is ready. Connect this form to Kahani Cafe’s email or booking tool before launch.'; } form.reset(); });
+}
+$$('.card-plus').forEach(button => button.addEventListener('click', () => { const msg = $('#message'); if (msg) msg.value = `I’d like to know more about ${button.dataset.item}.`; const contact = document.getElementById('contact'); if (contact) contact.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setTimeout(() => { const name = $('#name'); if (name) name.focus(); }, 500); }));
 
-// WhatsApp is deliberately not guessed: prompt visitors only after a real link is supplied.
+// WhatsApp integration placeholder.
 $$('[data-whatsapp]').forEach(link => link.addEventListener('click', event => { if (!SITE.whatsappUrl) { event.preventDefault(); alert('WhatsApp integration placeholder: add Kahani Cafe’s verified WhatsApp link in script.js before launch.'); } }));
 
 // Image lightbox with a gentle crossfade.
 const gallery = $$('.gallery-item img').map(img => ({ src: img.currentSrc || img.src, alt: img.alt })); const lightbox = $('#lightbox'); const lightboxImage = $('.lightbox img'); const lightboxCaption = $('.lightbox figcaption'); let galleryIndex = 0;
-function showGalleryImage(index) { galleryIndex = (index + gallery.length) % gallery.length; lightboxImage.classList.remove('visible'); setTimeout(() => { lightboxImage.src = gallery[galleryIndex].src; lightboxImage.alt = gallery[galleryIndex].alt; lightboxCaption.textContent = gallery[galleryIndex].alt; $('.lightbox-count').textContent = `${galleryIndex + 1} / ${gallery.length}`; lightboxImage.classList.add('visible'); }, 120); }
-function openLightbox(index) { lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; showGalleryImage(index); $('.lightbox-close').focus(); }
-function closeLightbox() { lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+function showGalleryImage(index) { if (!lightboxImage || !lightboxCaption) return; galleryIndex = (index + gallery.length) % gallery.length; lightboxImage.classList.remove('visible'); setTimeout(() => { lightboxImage.src = gallery[galleryIndex].src; lightboxImage.alt = gallery[galleryIndex].alt; lightboxCaption.textContent = gallery[galleryIndex].alt; const count = $('.lightbox-count'); if (count) count.textContent = `${galleryIndex + 1} / ${gallery.length}`; lightboxImage.classList.add('visible'); }, 120); }
+function openLightbox(index) { if (!lightbox) return; lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; showGalleryImage(index); const closeBtn = $('.lightbox-close'); if (closeBtn) closeBtn.focus(); }
+function closeLightbox() { if (!lightbox) return; lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
 
-$$('.gallery-item').forEach((item, index) => item.addEventListener('click', () => openLightbox(index))); $('[data-open-gallery]').addEventListener('click', event => { event.preventDefault(); openLightbox(0); }); $('.lightbox-close').addEventListener('click', closeLightbox); $('.lightbox-prev').addEventListener('click', () => showGalleryImage(galleryIndex - 1)); $('.lightbox-next').addEventListener('click', () => showGalleryImage(galleryIndex + 1)); lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+$$('.gallery-item').forEach((item, index) => item.addEventListener('click', () => openLightbox(index))); const openGalBtn = $('[data-open-gallery]'); if (openGalBtn) openGalBtn.addEventListener('click', event => { event.preventDefault(); openLightbox(0); }); const lbClose = $('.lightbox-close'); if (lbClose) lbClose.addEventListener('click', closeLightbox); const lbPrev = $('.lightbox-prev'); if (lbPrev) lbPrev.addEventListener('click', () => showGalleryImage(galleryIndex - 1)); const lbNext = $('.lightbox-next'); if (lbNext) lbNext.addEventListener('click', () => showGalleryImage(galleryIndex + 1)); if (lightbox) lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
 
 // --- Kahani AI Assistant Chatbot (Gemini Powered) ---
 const chatTrigger = $('#kahani-chat-trigger');
@@ -104,27 +106,28 @@ const chatMessages = $('#kahani-chat-messages');
 const chatChips = $$('.chip');
 
 function toggleKahaniChat(open) {
+  if (!chatWindow || !chatTrigger) return;
   const isOpen = open !== undefined ? open : !chatWindow.classList.contains('is-open');
   chatWindow.classList.toggle('is-open', isOpen);
   chatWindow.setAttribute('aria-hidden', String(!isOpen));
   chatTrigger.setAttribute('aria-expanded', String(isOpen));
   if (isOpen) {
-    chatInput.focus();
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+    if (chatInput) chatInput.focus();
+    if (chatMessages) chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 }
 
-if (chatTrigger) {
-  chatTrigger.addEventListener('click', () => toggleKahaniChat());
-  chatClose.addEventListener('click', () => toggleKahaniChat(false));
-}
+if (chatTrigger) chatTrigger.addEventListener('click', () => toggleKahaniChat());
+if (chatClose) chatClose.addEventListener('click', () => toggleKahaniChat(false));
 
 function appendUserMessage(text) {
+  if (!chatMessages) return;
   const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const formattedText = escapeHtml(text).replace(/\n/g, '<br />');
   const msgHtml = `
     <div class="chat-msg user-msg">
       <div class="msg-content">
-        <p>${escapeHtml(text)}</p>
+        <p>${formattedText}</p>
         <span class="msg-time">${time}</span>
       </div>
     </div>
@@ -134,16 +137,12 @@ function appendUserMessage(text) {
 }
 
 function showTypingIndicator() {
+  if (!chatMessages) return;
   const typingHtml = `
     <div class="chat-msg bot-msg" id="kahani-typing">
       <div class="msg-avatar">
         <svg class="gemini-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 0C12 6.62742 6.62742 12 0 12C6.62742 12 12 17.3726 12 24C12 17.3726 17.3726 12 24 12C17.3726 12 12 6.62742 12 0Z" fill="url(#geminiGradTyping)"/>
-          <defs>
-            <linearGradient id="geminiGradTyping" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#C9482B"/><stop offset="1" stop-color="#A83A22"/>
-            </linearGradient>
-          </defs>
+          <path d="M12 0C12 6.62742 6.62742 12 0 12C6.62742 12 12 17.3726 12 24C12 17.3726 17.3726 12 24 12C17.3726 12 12 6.62742 12 0Z" fill="url(#geminiGradHeader)"/>
         </svg>
       </div>
       <div class="msg-content typing-indicator">
@@ -161,18 +160,14 @@ function removeTypingIndicator() {
 }
 
 function appendKahaniMessage(text) {
+  if (!chatMessages) return;
   removeTypingIndicator();
   const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   const msgHtml = `
     <div class="chat-msg bot-msg">
       <div class="msg-avatar">
         <svg class="gemini-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 0C12 6.62742 6.62742 12 0 12C6.62742 12 12 17.3726 12 24C12 17.3726 17.3726 12 24 12C17.3726 12 12 6.62742 12 0Z" fill="url(#geminiGradMsg)"/>
-          <defs>
-            <linearGradient id="geminiGradMsg" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#C9482B"/><stop offset="1" stop-color="#A83A22"/>
-            </linearGradient>
-          </defs>
+          <path d="M12 0C12 6.62742 6.62742 12 0 12C6.62742 12 12 17.3726 12 24C12 17.3726 17.3726 12 24 12C17.3726 12 12 6.62742 12 0Z" fill="url(#geminiGradHeader)"/>
         </svg>
       </div>
       <div class="msg-content">
@@ -206,28 +201,28 @@ function generateKahaniResponse(input) {
 }
 
 function handleUserSubmit(text) {
-  if (!text.trim()) return;
+  if (!text || !text.trim()) return;
   appendUserMessage(text);
-  chatInput.value = '';
+  if (chatInput) chatInput.value = '';
   showTypingIndicator();
 
   setTimeout(() => {
     const response = generateKahaniResponse(text);
     appendKahaniMessage(response);
-  }, 750);
+  }, 650);
 }
 
 if (chatForm) {
   chatForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    handleUserSubmit(chatInput.value);
+    if (chatInput) handleUserSubmit(chatInput.value);
   });
 }
 
 chatChips.forEach(chip => {
   chip.addEventListener('click', () => {
     const query = chip.dataset.query;
-    handleUserSubmit(query);
+    if (query) handleUserSubmit(query);
   });
 });
 
