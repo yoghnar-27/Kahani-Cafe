@@ -1,4 +1,4 @@
-# Kahani Cafe — client-pitch website
+# Kahani Cafe
 
 Open `index.html` in any modern browser to review the responsive static demo.
 
